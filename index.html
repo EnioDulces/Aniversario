@@ -99,6 +99,10 @@ body.claro:before{display:none}
 #espera h1:before,#candado h1:before{content:"";display:block;width:70px;height:70px;margin:0 auto 12px;border-radius:50%;background:radial-gradient(circle,#fff,#ff4f8b 45%,transparent 70%);animation:late 1.6s ease-in-out infinite}
 #falta{padding:14px 22px;border-radius:99px;background:#ffffff14;border:1px solid #ff9ec0;box-shadow:0 0 30px #ff4f8b66}
 #s1 #hola{margin-top:130px}
+.foto.foto:has(.carru),.claro .foto.foto:has(.carru){width:100vw;margin:22px 0;padding:0;background:none;border:0;box-shadow:none;transform:none;scale:1;translate:0;backdrop-filter:none;-webkit-backdrop-filter:none;flex-shrink:0}
+.foto .carru{gap:8px;border-radius:0;scrollbar-width:none;background:none}
+.carru::-webkit-scrollbar{display:none}
+.carru img{height:440px;padding:0;background:none;border-radius:0}
 .claro #vales button{min-height:140px;line-height:1.3;padding:8px}
 .claro #vales button[aria-pressed=false]{font-size:5.5rem}
 #hola .dentro{z-index:1}
@@ -283,7 +287,7 @@ addEventListener("hashchange",()=>{if(location.hash==="#prueba")ir("candado")});
 /* ===== CARRUSEL AUTOMÁTICO ===== */
 document.querySelectorAll(".carru").forEach(c=>{let i=0,pausa=0;
   c.onpointerdown=c.ontouchstart=()=>pausa=Date.now()+5000;
-  setInterval(()=>{if(Date.now()<pausa||!c.clientWidth)return;i=(Math.round(c.scrollLeft/(c.clientWidth+8))+1)%c.children.length;c.scrollTo({left:i*(c.clientWidth+8),behavior:"smooth"})},3000);
+  setInterval(()=>{if(Date.now()<pausa||!c.clientWidth)return;i=Math.round(c.scrollLeft/(c.clientWidth+8));while(i-->0)c.append(c.firstElementChild);c.scrollLeft=0;requestAnimationFrame(()=>c.scrollTo({left:c.clientWidth+8,behavior:"smooth"}))},3000);
 });
 
 /* ===== MAPA ===== */
