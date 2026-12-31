@@ -301,6 +301,10 @@ for(let i=0;i<60;i++){const e=document.createElement("i");e.style.cssText=`left:
 const quitar=()=>setTimeout(()=>$("carga").classList.add("fuera"),1500);
 document.readyState==="complete"?quitar():addEventListener("load",quitar);
 setTimeout(quitar,6000);
+
+/* ===== PANTALLA COMPLETA al tocar "Abrir" o el sobre ===== */
+function completa(){const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen().catch(()=>{})}
+["abrir","hola"].forEach(id=>$(id).addEventListener("click",completa));
 </script>
 </body>
 </html>
